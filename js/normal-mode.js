@@ -115,3 +115,15 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
 addEventListener('py:edition',()=>{slCur=-2;setTimeout(req,60)});
 frame();
 })();
+
+/* Selected interactions: arrow buttons scroll the row by one card */
+(function(){
+"use strict";
+const track=document.getElementById('interTrack');if(!track)return;
+const prev=document.querySelector('.n-inter-btn.prev'),next=document.querySelector('.n-inter-btn.next');
+const step=()=>{const c=track.querySelector('.n-icard');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0):track.clientWidth*.8};
+function edge(){const m=track.scrollWidth-track.clientWidth;prev.disabled=track.scrollLeft<4;next.disabled=track.scrollLeft>m-4}
+prev.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
+next.addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));
+track.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);edge();
+})();
