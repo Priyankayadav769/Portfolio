@@ -149,3 +149,8 @@
   .st-hero .sth-photo.pol{justify-self:center;width:100%}
   .st-hero .hero-pol{margin-inline:auto}
 }
+
+/* ============ Card 2: Noise Clutch PDP (Street) – dark with neon green, like the NoiseFit card ============ */
+[data-edition="street"] .c2 .card-in{background:radial-gradient(70% 60% at 72% 45%,rgba(132,255,0,.28),transparent 70%),radial-gradient(50% 40% at 18% 100%,rgba(132,255,0,.12),transparent),#0b0f08;color:#eef6e4}
+[data-edition="street"] .c2 .c-text h3{color:inherit;text-shadow:none}
+[data-edition="street"] .c2 .c-link b{border-color:currentColor}

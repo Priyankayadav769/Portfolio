@@ -499,3 +499,8 @@ html[data-edition="gold"] .mess-bar{justify-content:flex-end}
 .n-stage{margin-bottom:calc(18 * var(--nu))}
 html[data-edition="gold"] .progress{display:none}
 @media (max-width:900px){.n-project{gap:4px;padding-bottom:18px}.n-stage{margin-bottom:12px}}
+
+/* Noise Clutch PDP card: same phone as the NoiseFit card, neon-green glow on black */
+.n-clutch .n-stage{background:radial-gradient(70% 120% at 82% 18%,rgba(132,255,0,.3),transparent 62%),radial-gradient(60% 90% at 10% 100%,rgba(132,255,0,.14),transparent 65%),#0a0d08}
+.n-clutch .n-phone{left:17.566%;top:1.469%;width:69.23%;container-type:inline-size}
+.n-clutch .n-phone .n-screen{position:absolute;left:7.871%;top:5.97%;width:83.929%;aspect-ratio:780/1688;height:auto;border-radius:11.872cqw;object-fit:cover;background:#000}
