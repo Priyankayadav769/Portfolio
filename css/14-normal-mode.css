@@ -524,3 +524,11 @@ html[data-edition="gold"] .progress{display:none}
 .n-inter-btn.prev{left:max(12px,60 * var(--nu))}.n-inter-btn.next{right:max(12px,60 * var(--nu))}
 .n-inter-btn[disabled]{opacity:0;pointer-events:none}
 @media (max-width:900px){.n-inter{margin-top:80px}.n-inter-wrap{margin-top:40px}.n-icard{width:78vw}.n-istage{height:min(104vw,460px)}.n-inter-btn{display:none}}
+
+/* Interaction 1: referral envelope. The box glows with the animation. */
+.n-icard-rf .n-istage{position:relative;overflow:hidden;background:radial-gradient(70% 55% at 86% 0,#2b66d0 0,transparent 72%),radial-gradient(60% 50% at 8% 100%,rgba(52,150,255,.22),transparent 70%),#050c1d}
+.n-icard-rf .n-istage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 62% at 50% 90%,rgba(120,222,255,.62),rgba(60,150,230,.18) 55%,transparent 75%),radial-gradient(60% 40% at 50% 0,rgba(70,200,205,.22),transparent 70%);opacity:0;transition:opacity 1s var(--ease)}
+.n-icard-rf .n-istage[data-state="open"]::before{opacity:1}
+.n-icard-rf .n-istage[data-state="land"]::before{opacity:.35}
+.n-icard-rf .n-istage[data-state="closing"]::before{opacity:.5;transition-duration:.5s}
+.n-rfhost{position:absolute;left:50%;top:50%;width:356px;height:722px;transform:translate(-50%,-50%) scale(var(--s,.6));transform-origin:50% 50%}
