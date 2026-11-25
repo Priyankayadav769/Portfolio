@@ -532,3 +532,11 @@ html[data-edition="gold"] .progress{display:none}
 .n-icard-rf .n-istage[data-state="land"]::before{opacity:.35}
 .n-icard-rf .n-istage[data-state="closing"]::before{opacity:.5;transition-duration:.5s}
 .n-rfhost{position:absolute;inset:0}
+
+/* Interaction phones: same phone as the NoiseFit sleep card, sides extended so it runs off the bottom */
+.n-istage{container-type:size}
+.n-iphone{--pw:min(92cqw,55.2cqh);position:absolute;left:calc((100cqw - var(--pw)) / 2);top:1.6cqh;width:var(--pw)}
+.n-iframe{position:relative;z-index:1;display:block;width:100%;height:auto;pointer-events:none}
+.n-iscreen{position:absolute;z-index:2;left:7.871%;top:calc(var(--pw) * .0742);width:83.929%;aspect-ratio:390/844;height:auto;border-radius:calc(var(--pw) * .11872);object-fit:cover;background:#000;display:block}
+/* Interaction 2: step streak, warm gold glow to match the celebration */
+.n-icard-streak .n-istage{position:relative;overflow:hidden;background:radial-gradient(70% 55% at 50% 30%,rgba(255,197,7,.38),transparent 72%),radial-gradient(60% 40% at 50% 100%,rgba(255,209,57,.22),transparent 70%),#0b0a06}
