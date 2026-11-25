@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="38.2747" height="27.1228" viewBox="0 0 38.2747 27.1228" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Polygon 15" filter="url(#filter0_i_0_223)">
+<path d="M16.9887 1.2404C18.3902 -0.532427 21.1255 -0.37992 22.3212 1.53772L38.2747 27.1228H3.27152C0.542228 27.1228 -0.982724 23.9733 0.709884 21.8322L16.9887 1.2404Z" fill="url(#paint0_linear_0_223)"/>
+</g>
+<defs>
+<filter id="filter0_i_0_223" x="0" y="0" width="38.2747" height="27.1228" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.956133"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_223"/>
+</filter>
+<linearGradient id="paint0_linear_0_223" x1="53.8318" y1="14.3797" x2="7.44173" y2="19.758" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CFF4FC"/>
+<stop offset="0.409003" stop-color="#3DD2F3"/>
+<stop offset="0.827742" stop-color="#0A54CA"/>
+<stop offset="1" stop-color="#052A65"/>
+</linearGradient>
+</defs>
+</svg>

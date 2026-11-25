@@ -531,4 +531,4 @@ html[data-edition="gold"] .progress{display:none}
 .n-icard-rf .n-istage[data-state="open"]::before{opacity:1}
 .n-icard-rf .n-istage[data-state="land"]::before{opacity:.35}
 .n-icard-rf .n-istage[data-state="closing"]::before{opacity:.5;transition-duration:.5s}
-.n-rfhost{position:absolute;left:50%;top:50%;width:356px;height:722px;transform:translate(-50%,-50%) scale(var(--s,.6));transform-origin:50% 50%}
+.n-rfhost{position:absolute;inset:0}

@@ -1,0 +1,32 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="63.125" height="32.3598" viewBox="0 0 63.125 32.3598" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Polygon 13" filter="url(#filter0_di_0_191)">
+<use xlink:href="#stroke0_0_191" fill="url(#paint0_linear_0_191)"/>
+<mask id="stroke1_0_191" fill="white">
+<use xlink:href="#stroke0_0_191"/>
+</mask>
+<path d="M5.1842 30.4475H57.9408C60.9941 30.4475 62.3771 26.6304 60.0325 24.6746L33.6542 2.67018C32.4428 1.65963 30.6822 1.65963 29.4707 2.67017L3.09247 24.6746C0.747821 26.6304 2.13087 30.4475 5.1842 30.4475Z" stroke-width="0.764907" stroke="white" stroke-opacity="0.08" mask="url(#stroke1_0_191)"/>
+</g>
+<defs>
+<filter id="filter0_di_0_191" x="-4.76837e-07" y="0" width="63.125" height="32.3598" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.956133"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.177694 0 0 0 0 0.450383 0 0 0 0 0.895076 0 0 0 0.31 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_191"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_191" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-0.382453"/>
+<feGaussianBlur stdDeviation="0.382453"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0313726 0 0 0 0 0.231373 0 0 0 0 0.556863 0 0 0 0.53 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_191"/>
+</filter>
+<linearGradient id="paint0_linear_0_191" x1="31.5625" y1="0.925277" x2="32.2529" y2="37.4101" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3DD2F3"/>
+<stop offset="1" stop-color="#0A54CA"/>
+</linearGradient>
+<path id="stroke0_0_191" d="M29.4707 2.67017C30.6822 1.65963 32.4428 1.65963 33.6542 2.67018L60.0325 24.6746C62.3771 26.6304 60.9941 30.4475 57.9408 30.4475H5.1842C2.13087 30.4475 0.747821 26.6304 3.09247 24.6746L29.4707 2.67017Z"/>
+</defs>
+</svg>
