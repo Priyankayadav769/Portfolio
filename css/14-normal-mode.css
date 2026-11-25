@@ -542,3 +542,5 @@ html[data-edition="gold"] .progress{display:none}
 .n-icard-streak .n-istage{position:relative;overflow:hidden;background:radial-gradient(70% 55% at 50% 30%,rgba(255,197,7,.38),transparent 72%),radial-gradient(60% 40% at 50% 100%,rgba(255,209,57,.22),transparent 70%),#0b0a06}
 /* Interaction 3: heart rate result, cool aqua glow to match the check badge */
 .n-icard-hr .n-istage{position:relative;overflow:hidden;background:radial-gradient(70% 55% at 50% 30%,rgba(61,210,243,.34),transparent 72%),radial-gradient(60% 40% at 50% 100%,rgba(110,221,246,.18),transparent 70%),#06181d}
+/* Interaction 4: step goal slider, teal glow to match the goal range */
+.n-icard-goal .n-istage{position:relative;overflow:hidden;background:radial-gradient(70% 55% at 50% 32%,rgba(32,201,153,.32),transparent 72%),radial-gradient(60% 40% at 50% 100%,rgba(87,209,174,.16),transparent 70%),#06140f}
