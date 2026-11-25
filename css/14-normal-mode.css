@@ -544,3 +544,12 @@ html[data-edition="gold"] .progress{display:none}
 .n-icard-hr .n-istage{position:relative;overflow:hidden;background:radial-gradient(70% 55% at 50% 30%,rgba(61,210,243,.34),transparent 72%),radial-gradient(60% 40% at 50% 100%,rgba(110,221,246,.18),transparent 70%),#06181d}
 /* Interaction 4: step goal slider, teal glow to match the goal range */
 .n-icard-goal .n-istage{position:relative;overflow:hidden;background:radial-gradient(70% 55% at 50% 32%,rgba(32,201,153,.32),transparent 72%),radial-gradient(60% 40% at 50% 100%,rgba(87,209,174,.16),transparent 70%),#06140f}
+
+/* Interaction cards: bigger, so two and a half fit across the screen (desktop/tablet) */
+@media (min-width:901px){
+  .n-inter{--ic-pad:max(20px,150 * var(--nu));--ic-gap:max(16px,28 * var(--nu));--ic-w:calc((100vw - var(--ic-pad) - 2 * var(--ic-gap)) / 2.5)}
+  .n-inter-track{gap:var(--ic-gap)}
+  .n-icard{width:var(--ic-w)}
+  .n-istage{height:calc(var(--ic-w) * 1.13)}
+  .n-inter-btn{top:calc(var(--ic-w) * 1.13 / 2)}
+}
