@@ -154,3 +154,15 @@
 [data-edition="street"] .c2 .card-in{background:radial-gradient(70% 60% at 72% 45%,rgba(132,255,0,.28),transparent 70%),radial-gradient(50% 40% at 18% 100%,rgba(132,255,0,.12),transparent),#0b0f08;color:#eef6e4}
 [data-edition="street"] .c2 .c-text h3{color:inherit;text-shadow:none}
 [data-edition="street"] .c2 .c-link b{border-color:currentColor}
+
+/* ============ Street hero: no photo, everything centred (like Normal mode) ============ */
+.st-hero .sth-grid{grid-template-columns:minmax(0,1fr);justify-content:center;justify-items:center;align-content:center;column-gap:0;text-align:center}
+.st-hero .sth-left{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(960px,100%);padding-bottom:0}
+.st-hero .o1-name{font-size:clamp(64px,min(10.5vw,17svh),170px);transform:rotate(-2deg)}
+.st-hero .o1-name span+span{padding-left:0}
+.st-hero .o1-line{max-width:none;margin:clamp(14px,3svh,32px) auto clamp(8px,1.6svh,16px);font-size:clamp(17px,2vw,30px)}
+.st-hero .worked{width:100%;margin-top:clamp(16px,3svh,30px)}
+.st-hero .worked p{text-align:center}
+.st-hero .worked div{justify-content:center}
+.st-hero .hint2{margin-top:clamp(18px,4svh,40px);display:block}
+@media (max-width:900px){.st-hero .o1-name{font-size:clamp(56px,17vw,96px)}.st-hero .hint2{display:none}}
