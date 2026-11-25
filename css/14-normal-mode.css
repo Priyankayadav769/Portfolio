@@ -508,8 +508,8 @@ html[data-edition="gold"] .progress{display:none}
 /* ============ Selected interactions (Normal): big centred title, sideways row of cards ============ */
 .n-inter{margin-top:calc(200 * var(--nu))}
 .n-inter-head{display:flex;flex-direction:column;align-items:center;gap:calc(18 * var(--nu));padding:0 max(20px,60 * var(--nu));text-align:center}
-.n-inter-head h2{margin:0;font-family:var(--arial);font-weight:700;text-transform:uppercase;font-size:max(44px,150 * var(--nu));line-height:.92;letter-spacing:-.045em}
-.n-inter-wrap{position:relative;margin-top:calc(90 * var(--nu))}
+.n-inter-head h2{margin:0;font-family:var(--arial);font-weight:700;font-size:max(32px,56 * var(--nu));line-height:1.15;letter-spacing:calc(.56 * var(--nu))}
+.n-inter-wrap{position:relative;margin-top:calc(60 * var(--nu))}
 .n-inter-track{display:flex;gap:max(16px,28 * var(--nu));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,150 * var(--nu));padding:6px max(20px,150 * var(--nu)) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .n-inter-track::-webkit-scrollbar{display:none}
 .n-inter-track:focus-visible{outline:3px solid var(--n-pink);outline-offset:-3px}
