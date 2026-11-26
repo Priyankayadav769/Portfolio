@@ -648,3 +648,19 @@ html[data-edition="gold"] .progress{display:none}
 .n-tick-row b{flex:none;width:5px;height:5px;border-radius:50%;background:var(--n-pink);font-size:0}
 @keyframes ntickL{to{transform:translateX(calc(-50% - max(13px,20 * var(--nu))))}}
 @media (max-width:900px){.n-tick{margin-top:64px}.n-tick-row,.n-tick-row.a,.n-tick-row.b{font-size:14px;gap:24px;padding:16px 0}}
+
+/* ============ About: the statement alone on a pinned, centred screen ============ */
+.n-about{padding:0;height:calc(100svh * 2.7)}
+.n-about-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;padding:0 max(24px,150 * var(--nu))}
+.n-about .n-statement{width:min(100%,1240 * var(--nu));margin:0 auto;text-align:center;font-size:max(24px,50 * var(--nu));line-height:1.4;letter-spacing:-.005em;text-wrap:balance}
+@media (max-width:900px){.n-about{height:calc(100svh * 2.4)}.n-about-pin{padding:0 24px}.n-about .n-statement{font-size:clamp(22px,6.2vw,34px);line-height:1.38}}
+@media (prefers-reduced-motion:reduce){.n-about{height:auto}.n-about-pin{position:static;height:auto;padding:max(90px,160 * var(--nu)) max(24px,150 * var(--nu))}}
+
+/* ============ Numbers v3: centred, light and quiet. No rules across the top ============ */
+.n-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:calc(170 * var(--nu)) max(20px,150 * var(--nu)) 0}
+.n-fig{display:flex;flex-direction:column;align-items:center;text-align:center;gap:max(10px,16 * var(--nu));padding:calc(8 * var(--nu)) calc(20 * var(--nu));border:0}
+.n-fig+.n-fig{border-left:1px solid rgba(0,0,0,.09);padding-left:calc(20 * var(--nu))}
+.n-fig strong{font-family:var(--arial);font-weight:400;font-size:max(52px,132 * var(--nu));line-height:1;letter-spacing:-.045em;color:#000;font-variant-numeric:tabular-nums}
+.n-fig strong i{font-style:normal;color:var(--n-pink);font-weight:300;margin-left:.02em}
+.n-fig>span{color:#8a8a8a;font-size:max(12px,15 * var(--nu));letter-spacing:.14em;text-transform:uppercase;line-height:1.5;max-width:14em}
+@media (max-width:900px){.n-stats{grid-template-columns:1fr 1fr;padding:80px 20px 0;row-gap:40px}.n-fig{padding:0 8px}.n-fig+.n-fig{border-left:0}.n-fig:nth-child(even){border-left:1px solid rgba(0,0,0,.09)}.n-fig strong{font-size:clamp(52px,15vw,84px)}}

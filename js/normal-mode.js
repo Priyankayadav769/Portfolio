@@ -65,8 +65,10 @@ if(about){
       n.replaceWith(frag)}else if(n.nodeType===1)walk(n)})};
   walk(about);words=$$('.nw',about);
 }
-function paintWords(){if(!about||!words.length)return;const r=about.getBoundingClientRect(),vh=innerHeight;
-  const p=reduce?1:clamp((vh*.85-r.top)/(r.height+vh*.25),0,1),n=Math.round(p*words.length);
+const aboutBox=about?about.closest('.n-about'):null;
+/* the section pins to the screen: the words appear one by one over the first 80% of the pin, then the full text holds before the page moves on */
+function paintWords(){if(!about||!words.length)return;const box=aboutBox||about,r=box.getBoundingClientRect(),vh=innerHeight;
+  const len=Math.max(1,r.height-vh),p=reduce?1:clamp(-r.top/len/.8,0,1),n=Math.round(p*words.length);
   words.forEach((w,i)=>{w.classList.toggle('on',i<n);w.classList.toggle('cur',!reduce&&i===n-1&&n<words.length)})}
 
 /* hero headline scatters apart as you scroll past it */
