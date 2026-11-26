@@ -560,3 +560,27 @@ html[data-edition="gold"] .progress{display:none}
 .n-inter .n-icard:nth-child(odd) .n-istage{background:#e9e8e8}
 .n-inter .n-icard:nth-child(even) .n-istage{background:var(--n-soft,#fde3ec)}
 .n-inter .n-icard .n-istage::before{display:none}
+
+/* ============ Street edition: Selected interactions (dark wall, tape, stencil, sticker buttons) ============ */
+[data-edition="street"] .n-inter{--ic-pad:var(--gut);margin-top:clamp(80px,14vh,170px)}
+[data-edition="street"] .n-inter-head{align-items:flex-start;text-align:left;padding-inline:var(--gut);gap:18px}
+[data-edition="street"] .n-inter-head .n-label{display:inline-block;background:#d8cfb6;color:#1b1814;font-family:var(--sten);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:13px;line-height:1.3;padding:4px 12px 3px;clip-path:polygon(0 0,100% 6%,97% 50%,100% 100%,0 94%,3% 50%);transform:rotate(-2deg)}
+[data-edition="street"] .n-inter-head h2.graf{font-family:var(--tag);font-weight:400;font-size:clamp(50px,7.4vw,124px);line-height:.88;letter-spacing:.005em;text-transform:uppercase;margin:0}
+[data-edition="street"] .n-inter-wrap{margin-top:clamp(36px,6vh,70px)}
+[data-edition="street"] .n-inter-track{padding-inline:var(--gut);scroll-padding-inline:var(--gut);padding-top:22px}
+[data-edition="street"] .n-icard{position:relative}
+[data-edition="street"] .n-icard::before{content:"";position:absolute;z-index:6;left:8%;top:-12px;width:92px;height:26px;background:#d8cfb6;opacity:.92;transform:rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.35);clip-path:polygon(0 8%,4% 0,100% 6%,96% 100%,2% 94%)}
+[data-edition="street"] .n-icard:nth-child(even)::before{left:auto;right:9%;transform:rotate(3deg)}
+[data-edition="street"] .n-inter .n-icard .n-istage{border:2.5px solid var(--s-cream);border-radius:16px;box-shadow:0 7px 0 rgba(0,0,0,.55)}
+[data-edition="street"] .n-inter .n-icard:nth-child(odd) .n-istage{background:#34302b}
+[data-edition="street"] .n-inter .n-icard:nth-child(even) .n-istage{background:#e6e0d2}
+[data-edition="street"] .n-icard:hover .n-istage{transform:translateY(-6px);box-shadow:0 13px 0 rgba(0,0,0,.55)}
+[data-edition="street"] .n-icard h3{margin-top:22px;padding-left:2px;font-family:var(--sten);font-weight:900;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(26px,2.3vw,38px);line-height:.98;color:var(--s-cream)}
+[data-edition="street"] .n-icard p{padding-left:2px;margin-top:2px;color:rgba(241,236,226,.74);font:400 17px/1.5 var(--sans);max-width:42ch}
+[data-edition="street"] .n-inter-btn{width:52px;height:52px;border-radius:12px;border:2.5px solid var(--s-cream);background:var(--s-red);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.55);transform:translateY(-50%) rotate(-3deg)}
+[data-edition="street"] .n-inter-btn.next{transform:translateY(-50%) rotate(3deg)}
+[data-edition="street"] .n-inter-btn:hover{background:var(--s-yel);color:#141312}
+[data-edition="street"] .n-inter-track:focus-visible{outline:3px solid var(--s-yel)}
+@media (max-width:900px){[data-edition="street"] .n-icard h3{font-size:26px}[data-edition="street"] .n-icard p{font-size:15px}[data-edition="street"] .n-inter{margin-top:70px}}
+/* the arrows always sit above the phones in the cards */
+.n-inter-btn{z-index:20}
