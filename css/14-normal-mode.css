@@ -553,3 +553,5 @@ html[data-edition="gold"] .progress{display:none}
   .n-istage{height:calc(var(--ic-w) * 1.13)}
   .n-inter-btn{top:calc(var(--ic-w) * 1.13 / 2)}
 }
+/* Interaction: Sidekick colour spin, warm butter glow to match the page */
+.n-icard-spin .n-istage{position:relative;overflow:hidden;background:radial-gradient(70% 55% at 50% 28%,rgba(255,209,57,.42),transparent 72%),radial-gradient(60% 45% at 50% 100%,rgba(254,113,151,.3),transparent 70%),#140f05}
