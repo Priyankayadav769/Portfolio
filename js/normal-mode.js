@@ -67,9 +67,22 @@ if(about){
 }
 const aboutBox=about?about.closest('.n-about'):null;
 /* the section pins to the screen: the words appear one by one over the first 80% of the pin, then the full text holds before the page moves on */
+let wordsP=0;
 function paintWords(){if(!about||!words.length)return;const box=aboutBox||about,r=box.getBoundingClientRect(),vh=innerHeight;
-  const len=Math.max(1,r.height-vh),p=reduce?1:clamp(-r.top/len/.8,0,1),n=Math.round(p*words.length);
-  words.forEach((w,i)=>{w.classList.toggle('on',i<n);w.classList.toggle('cur',!reduce&&i===n-1&&n<words.length)})}
+  const len=Math.max(1,r.height-vh),target=reduce?1:clamp(-r.top/len/.8,0,1);
+  /* one smoothed progress value drives every word, so the text fills in as a continuous wave instead of stepping */
+  wordsP=reduce?1:wordsP+(target-wordsP)*.13;if(Math.abs(target-wordsP)<.0005)wordsP=target;else req();
+  const N=words.length,span=5;
+  words.forEach((w,i)=>w.style.setProperty('--t',(clamp(wordsP*(N+span)-i,0,span)/span).toFixed(3)))}
+
+/* numbers: they count up, rise and fade in as the row scrolls into view, and run back if you scroll up */
+const figBox=$('.n-stats'),figs=figBox?$$('.n-fig',figBox):[];let figP=0;
+function paintFigs(){if(!figBox||!figs.length)return;const r=figBox.getBoundingClientRect(),vh=innerHeight;
+  const target=reduce?1:clamp((vh*.9-r.top)/(vh*.5),0,1);
+  figP=reduce?1:figP+(target-figP)*.12;if(Math.abs(target-figP)<.0005)figP=target;else req();
+  figs.forEach((f,i)=>{const t=clamp((figP-i*.1)/.55,0,1),e=1-Math.pow(1-t,3),num=f.querySelector('[data-ncount]');
+    f.style.opacity=e.toFixed(3);f.style.transform='translateY('+((1-e)*26).toFixed(1)+'px)';
+    if(num)num.textContent=Math.round(+num.dataset.ncount*e)})}
 
 /* hero headline scatters apart as you scroll past it */
 const scatter=$('[data-scatter]');
@@ -111,7 +124,7 @@ if(!reduce&&fine)$$('.n-project').forEach(card=>{const phone=$('.n-phone',card);
 let ticking=false;
 function frame(){ticking=false;if(!isNormal())return;
   root.classList.toggle('n-scrolled',scrollY>24);
-  paintWords();scatterTick();slogans();rail()}
+  paintWords();paintFigs();scatterTick();slogans();rail()}
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
 addEventListener('py:edition',()=>{slCur=-2;setTimeout(req,60)});

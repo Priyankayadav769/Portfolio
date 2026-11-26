@@ -664,3 +664,10 @@ html[data-edition="gold"] .progress{display:none}
 .n-fig strong i{font-style:normal;color:var(--n-pink);font-weight:300;margin-left:.02em}
 .n-fig>span{color:#8a8a8a;font-size:max(12px,15 * var(--nu));letter-spacing:.14em;text-transform:uppercase;line-height:1.5;max-width:14em}
 @media (max-width:900px){.n-stats{grid-template-columns:1fr 1fr;padding:80px 20px 0;row-gap:40px}.n-fig{padding:0 8px}.n-fig+.n-fig{border-left:0}.n-fig:nth-child(even){border-left:1px solid rgba(0,0,0,.09)}.n-fig strong{font-size:clamp(52px,15vw,84px)}}
+
+/* statement words: continuous, driven by --t (0 to 1) from the script, no stepping transitions */
+.n-statement .nw,.n-statement .nw.on{--t:0;display:inline-block;color:#8c8c8c;opacity:calc(.14 + .86 * var(--t));filter:blur(calc((1 - var(--t)) * 3.5px));transform:translateY(calc((1 - var(--t)) * .3em));transition:none;will-change:opacity,filter,transform}
+.n-statement b .nw,.n-statement b .nw.on{color:#000}
+.n-statement .nw.cur{color:inherit!important}
+@media (prefers-reduced-motion:reduce){.n-statement .nw{--t:1;filter:none;transform:none;opacity:1}}
+.n-fig{will-change:opacity,transform}
