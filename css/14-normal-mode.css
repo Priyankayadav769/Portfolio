@@ -605,3 +605,6 @@ html[data-edition="gold"] .progress{display:none}
 
 /* Street interactions v5: a clearly darker grey against the cream */
 [data-edition="street"] .n-inter .n-icard:nth-child(odd) .n-istage{background:#8c8b88}
+
+/* Street interactions v6: warm charcoal (not cement grey) against the cream */
+[data-edition="street"] .n-inter .n-icard:nth-child(odd) .n-istage{background:linear-gradient(160deg,#55504a 0%,#3d3934 100%)}
