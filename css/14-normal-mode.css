@@ -553,9 +553,5 @@ html[data-edition="gold"] .progress{display:none}
   .n-istage{height:calc(var(--ic-w) * 1.13)}
   .n-inter-btn{top:calc(var(--ic-w) * 1.13 / 2)}
 }
-
-/* Interaction: Sidekick colour spin, in the Sidekick page's own look: butter-yellow sky, its stickers floating round the phone */
-.n-icard-spin .n-istage{position:relative;overflow:hidden;background:radial-gradient(60% 40% at 50% 100%,rgba(255,255,255,.75),transparent 72%),linear-gradient(180deg,#ffd84d 0%,#ffe78f 38%,#fff3cc 72%,#fffaf0 100%)}
-.n-spin-st{position:absolute;z-index:3;height:auto;filter:drop-shadow(0 6px 10px rgba(120,80,0,.18));transform:rotate(var(--r));animation:nSpinFloat 4.2s ease-in-out infinite;animation-delay:var(--d);pointer-events:none}
-@keyframes nSpinFloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-7%) rotate(calc(var(--r) * -.5))}}
-@media (prefers-reduced-motion:reduce){.n-spin-st{animation:none}}
+/* Interaction: Sidekick colour spin. Noise Junior's signature blue (the Buy button colour), same glow-on-deep-base recipe as the other cards */
+.n-icard-spin .n-istage{position:relative;overflow:hidden;background:radial-gradient(75% 60% at 50% 30%,rgba(120,118,255,.75),transparent 72%),radial-gradient(60% 40% at 50% 100%,rgba(58,57,254,.55),transparent 70%),#1c1ba8}
