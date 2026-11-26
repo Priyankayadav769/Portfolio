@@ -584,3 +584,12 @@ html[data-edition="gold"] .progress{display:none}
 @media (max-width:900px){[data-edition="street"] .n-icard h3{font-size:26px}[data-edition="street"] .n-icard p{font-size:15px}[data-edition="street"] .n-inter{margin-top:70px}}
 /* the arrows always sit above the phones in the cards */
 .n-inter-btn{z-index:20}
+
+/* Street interactions v2: no outline, soft shadow, Street palette (yellow, blue, red) instead of grey */
+[data-edition="street"] .n-inter .n-icard .n-istage{border:0;border-radius:22px;box-shadow:0 22px 40px -24px rgba(0,0,0,.7)}
+[data-edition="street"] .n-icard:hover .n-istage{box-shadow:0 30px 50px -24px rgba(0,0,0,.8)}
+[data-edition="street"] .n-inter .n-icard:nth-child(3n+1) .n-istage{background:#f0d63a}
+[data-edition="street"] .n-inter .n-icard:nth-child(3n+2) .n-istage{background:#3a5bd9}
+[data-edition="street"] .n-inter .n-icard:nth-child(3n) .n-istage{background:#d6343b}
+[data-edition="street"] .n-inter-btn{background:var(--s-cream);color:#141312;border-color:#141312}
+[data-edition="street"] .n-inter-btn:hover{background:#141312;color:var(--s-cream)}
