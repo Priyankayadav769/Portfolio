@@ -615,3 +615,28 @@ html[data-edition="gold"] .progress{display:none}
 /* Street interactions: darker tapes (gaffer black on the cream cards, kraft tan on the near-black ones) */
 [data-edition="street"] .n-icard:nth-child(odd)::before{background:#9a8e72;opacity:.95}
 [data-edition="street"] .n-icard:nth-child(even)::before{background:#2a2825;opacity:.96}
+
+/* ============ Numbers: an open editorial row, hairlines instead of boxes ============ */
+.n-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:calc(150 * var(--nu)) max(20px,150 * var(--nu)) 0}
+.n-fig{display:flex;flex-direction:column;gap:calc(14 * var(--nu));padding:calc(28 * var(--nu)) calc(28 * var(--nu)) calc(8 * var(--nu)) 0;border-top:1.5px solid #000}
+.n-fig+.n-fig{padding-left:calc(28 * var(--nu));border-left:1px solid rgba(0,0,0,.12)}
+.n-fig strong{font-family:var(--arial);font-weight:700;font-size:max(56px,148 * var(--nu));line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#000}
+.n-fig strong i{font-style:normal;color:var(--n-pink);margin-left:.04em}
+.n-fig>span{color:#6f6f6f;font-size:max(14px,19 * var(--nu));line-height:1.4;max-width:15em}
+@media (max-width:900px){.n-stats{grid-template-columns:1fr 1fr;padding:64px 20px 0;row-gap:28px}.n-fig{padding:18px 12px 4px 0}.n-fig+.n-fig{padding-left:0;border-left:0}.n-fig:nth-child(even){padding-left:16px;border-left:1px solid rgba(0,0,0,.12)}.n-fig strong{font-size:clamp(52px,16vw,88px)}}
+
+/* ============ Skills ticker: two rows of big type moving opposite ways ============ */
+.n-tick{overflow:hidden;padding:calc(130 * var(--nu)) 0 0;display:flex;flex-direction:column;gap:calc(6 * var(--nu));-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.n-tick-row{display:flex;align-items:center;gap:calc(34 * var(--nu));width:max-content;font-family:var(--arial);font-weight:700;font-size:max(38px,92 * var(--nu));line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.n-tick-row.a{animation:ntickL 60s linear infinite}
+.n-tick-row.b{animation:ntickR 70s linear infinite}
+.n-tick:hover .n-tick-row{animation-play-state:paused}
+.n-tick-row span{color:#000}
+.n-tick-row span.o{color:transparent;-webkit-text-stroke:max(1.5px,2 * var(--nu)) #000}
+.n-tick-row.b span{color:#b9b9b9}
+.n-tick-row.b span.o{color:transparent;-webkit-text-stroke:max(1.5px,2 * var(--nu)) #b9b9b9}
+.n-tick-row b{flex:none;color:var(--n-pink);font-size:.46em;font-weight:400}
+@keyframes ntickL{to{transform:translateX(calc(-50% - 17 * var(--nu)))}}
+@keyframes ntickR{from{transform:translateX(calc(-50% - 17 * var(--nu)))}to{transform:translateX(0)}}
+@media (max-width:900px){.n-tick{padding-top:70px}.n-tick-row{font-size:clamp(34px,10vw,56px);gap:20px}}
+@media (prefers-reduced-motion:reduce){.n-tick-row{animation:none}}
