@@ -671,3 +671,8 @@ html[data-edition="gold"] .progress{display:none}
 .n-statement .nw.cur{color:inherit!important}
 @media (prefers-reduced-motion:reduce){.n-statement .nw{--t:1;filter:none;transform:none;opacity:1}}
 .n-fig{will-change:opacity,transform}
+
+/* numbers: bold, the + follows its number's colour, every second figure in pink */
+.n-fig strong{font-weight:700;letter-spacing:-.05em}
+.n-fig strong i{color:inherit;font-weight:700;margin-left:.03em}
+.n-fig:nth-child(even) strong{color:var(--n-pink)}

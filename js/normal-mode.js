@@ -78,9 +78,9 @@ function paintWords(){if(!about||!words.length)return;const box=aboutBox||about,
 /* numbers: they count up, rise and fade in as the row scrolls into view, and run back if you scroll up */
 const figBox=$('.n-stats'),figs=figBox?$$('.n-fig',figBox):[];let figP=0;
 function paintFigs(){if(!figBox||!figs.length)return;const r=figBox.getBoundingClientRect(),vh=innerHeight;
-  const target=reduce?1:clamp((vh*.9-r.top)/(vh*.5),0,1);
-  figP=reduce?1:figP+(target-figP)*.12;if(Math.abs(target-figP)<.0005)figP=target;else req();
-  figs.forEach((f,i)=>{const t=clamp((figP-i*.1)/.55,0,1),e=1-Math.pow(1-t,3),num=f.querySelector('[data-ncount]');
+  const target=reduce?1:clamp((vh*.92-r.top)/(vh*.8),0,1);
+  figP=reduce?1:figP+(target-figP)*.03;if(Math.abs(target-figP)<.0005)figP=target;else req();
+  figs.forEach((f,i)=>{const t=clamp((figP-i*.14)/.62,0,1),e=1-Math.pow(1-t,3),num=f.querySelector('[data-ncount]');
     f.style.opacity=e.toFixed(3);f.style.transform='translateY('+((1-e)*26).toFixed(1)+'px)';
     if(num)num.textContent=Math.round(+num.dataset.ncount*e)})}
 
