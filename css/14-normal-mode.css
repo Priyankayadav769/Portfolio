@@ -640,3 +640,11 @@ html[data-edition="gold"] .progress{display:none}
 @keyframes ntickR{from{transform:translateX(calc(-50% - 17 * var(--nu)))}to{transform:translateX(0)}}
 @media (max-width:900px){.n-tick{padding-top:70px}.n-tick-row{font-size:clamp(34px,10vw,56px);gap:20px}}
 @media (prefers-reduced-motion:reduce){.n-tick-row{animation:none}}
+
+/* ============ Skills ticker v2: one slim, quiet line ============ */
+.n-tick{display:block;margin:calc(120 * var(--nu)) auto 0;padding:0;width:min(100%,1620 * var(--nu));border-top:1px solid rgba(0,0,0,.1);border-bottom:1px solid rgba(0,0,0,.1);-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.n-tick-row,.n-tick-row.a,.n-tick-row.b{display:flex;align-items:center;gap:max(26px,40 * var(--nu));width:max-content;padding:max(18px,26 * var(--nu)) 0;font-family:var(--noto);font-weight:500;font-size:max(14px,19 * var(--nu));line-height:1;letter-spacing:.02em;animation:ntickL 90s linear infinite}
+.n-tick-row span,.n-tick-row span.o,.n-tick-row.b span,.n-tick-row.b span.o{color:#7a7a7a;-webkit-text-stroke:0}
+.n-tick-row b{flex:none;width:5px;height:5px;border-radius:50%;background:var(--n-pink);font-size:0}
+@keyframes ntickL{to{transform:translateX(calc(-50% - max(13px,20 * var(--nu))))}}
+@media (max-width:900px){.n-tick{margin-top:64px}.n-tick-row,.n-tick-row.a,.n-tick-row.b{font-size:14px;gap:24px;padding:16px 0}}
