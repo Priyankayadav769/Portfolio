@@ -611,3 +611,7 @@ html[data-edition="gold"] .progress{display:none}
 
 /* Street interactions v7: near-black, a few steps lighter than the wall (#151413), flat */
 [data-edition="street"] .n-inter .n-icard:nth-child(odd) .n-istage{background:#242220}
+
+/* Street interactions: darker tapes (gaffer black on the cream cards, kraft tan on the near-black ones) */
+[data-edition="street"] .n-icard:nth-child(odd)::before{background:#9a8e72;opacity:.95}
+[data-edition="street"] .n-icard:nth-child(even)::before{background:#2a2825;opacity:.96}
