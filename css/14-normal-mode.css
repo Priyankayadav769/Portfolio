@@ -598,3 +598,7 @@ html[data-edition="gold"] .progress{display:none}
 [data-edition="street"] .n-inter .n-icard:nth-child(odd) .n-istage{background:#f1ece2}
 [data-edition="street"] .n-inter .n-icard:nth-child(even) .n-istage{background:#ddd3b8}
 [data-edition="street"] .n-icard::before{background:#f0dc6a;opacity:.95}
+
+/* Street interactions v4: clearly alternating light grey and cream */
+[data-edition="street"] .n-inter .n-icard:nth-child(odd) .n-istage{background:#c9c8c4}
+[data-edition="street"] .n-inter .n-icard:nth-child(even) .n-istage{background:#f3eee4}
