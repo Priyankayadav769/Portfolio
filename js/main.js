@@ -333,10 +333,21 @@ function sprayTo(ed){
 ['#edBtn','#edBtn2'].forEach(s=>$(s).addEventListener('click',()=>{closeMenu&&closeMenu();sprayTo(root.dataset.edition==='gold'?'street':'gold')}));
 /* first-visit chooser */
 const chooser=$('#chooser');let chooserOpen=false;
+/* the seam drifts on its own, leans towards the side you hover, and sweeps across the screen when you pick */
+const mxStage=$('.mx-stage',chooser);let mxX=50,mxT=null,mxRaf=0,mxT0=0,mxPicking=false;
+function mxFrame(now){if(!mxStage){mxRaf=0;return}if(!mxT0)mxT0=now;const t=mxT!==null?mxT:(reduce?50:50+8*Math.sin((now-mxT0)/1300));
+  mxX+=(t-mxX)*(mxPicking?.16:.08);mxStage.style.setProperty('--x',mxX.toFixed(2)+'%');
+  mxRaf=(chooserOpen||Math.abs(t-mxX)>.15)?requestAnimationFrame(mxFrame):0}
+function mxRun(){if(!mxRaf)mxRaf=requestAnimationFrame(mxFrame)}
+$$('.mx-hit',chooser).forEach(b=>{const lean=()=>{if(!mxPicking){mxT=b.dataset.pick==='gold'?66:34;mxRun()}},back=()=>{if(!mxPicking){mxT=null;mxRun()}};
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')lean()});b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')back()});
+  b.addEventListener('focus',lean);b.addEventListener('blur',back)});
+function pick(ed){if(!chooserOpen)return;chooserOpen=false;mxPicking=true;mxT=ed==='gold'?100:0;mxRun();tick();
+  setTimeout(()=>{if(ed!==root.dataset.edition){setEdition(ed,false);toTop()}else store.set('py:edition',ed);chooser.hidden=true;if(lenis)lenis.start();onScroll()},reduce?0:640)}
 window.__openChooser=()=>openChooser();
 window.__closeChooser=()=>{if(!chooserOpen)return;chooserOpen=false;chooser.hidden=true;if(lenis)lenis.start();store.set('py:edition',root.dataset.edition)};
-function openChooser(){chooser.hidden=false;chooserOpen=true;if(lenis)lenis.stop();setTimeout(()=>chooser.focus({preventScroll:true}),500)}
-function pick(ed){if(!chooserOpen)return;chooserOpen=false;store.set('py:edition',root.dataset.edition);chooser.hidden=true;if(lenis)lenis.start();tick();if(ed!==root.dataset.edition)setTimeout(()=>sprayTo(ed),250);else store.set('py:edition',ed)}
+function openChooser(){mxX=50;mxT=null;mxT0=0;mxPicking=false;if(mxStage)mxStage.style.setProperty('--x','50%');chooser.hidden=false;chooserOpen=true;mxRun();if(lenis)lenis.stop();setTimeout(()=>chooser.focus({preventScroll:true}),500)}
+
 $$('[data-pick]',chooser)?.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.pick)));
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();const ed=(k==='g'||k==='n')?'gold':k==='s'?'street':null;if(!ed)return;if(chooserOpen)pick(ed);else sprayTo(ed)});
 
