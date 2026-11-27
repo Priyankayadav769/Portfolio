@@ -32,16 +32,23 @@
 <canvas class="spray-cv" id="sprayCv" aria-hidden="true"></canvas>
 <div class="can" id="can" aria-hidden="true"><svg viewBox="0 0 64 150"><rect x="27" y="0" width="10" height="9" rx="2" fill="#0c0c0c"/><rect x="19" y="7" width="26" height="19" rx="5" fill="#dcd6ca"/><path d="M10 36c0-7 7-11 22-11s22 4 22 11v102c0 7-7 11-22 11s-22-4-22-11Z" fill="#0c0c0c"/><rect x="10" y="60" width="44" height="50" fill="#e0140f"/><text x="32" y="94" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="22" fill="#f4f0e7">PY</text><path d="M17 42c3-5 8-7 15-7" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
 <div class="fw" aria-hidden="true"><b style="font-family:'Big Shoulders Stencil','Big Shoulders Stencil Display';font-weight:800">A</b><b style="font-family:'Big Shoulders Stencil','Big Shoulders Stencil Display';font-weight:900">A</b><b style="font-family:'Sedgwick Ave Display'">a</b><b style="font-family:'Sedgwick Ave'">a</b></div>
-<div class="chooser" id="chooser" hidden role="dialog" aria-modal="true" aria-labelledby="chTitle">
-  <div class="ch-in">
-    <p class="ck">Welcome, pick your edition</p>
-    <h2 id="chTitle">Same work, two <em>moods.</em></h2>
-    <div class="ch-opts">
-      <button class="o-gold" data-pick="gold"><span class="art" aria-hidden="true"></span><kbd>N</kbd><b>Normal</b><span class="d">Clean, bright and a little pink.</span></button>
-      <button class="o-street" data-pick="street"><span class="lab" aria-hidden="true">Drop 001</span><span class="art" aria-hidden="true">py!</span><kbd>S</kbd><b>Street</b><span class="d">Spray paint, stickers and a lot of red.</span></button>
-    </div>
-    <p class="cf">You can switch any time from the top bar.</p>
+<div class="chooser" id="chooser" tabindex="-1" hidden role="dialog" aria-modal="true" aria-labelledby="chTitle">
+  <h2 class="mc-pill" id="chTitle">How would you like to see my work?</h2>
+  <div class="mc-split">
+    <button class="mc-opt mc-n" data-pick="gold" type="button">
+      <kbd class="mc-kbd" aria-hidden="true">N</kbd>
+      <span class="mc-demo" aria-hidden="true"><i>Hii folks! I am</i><b>Priyanka Yadav</b><em>See the work</em></span>
+      <span class="mc-name">Normal</span>
+      <span class="mc-d">Clean, bright and a little pink.</span>
+    </button>
+    <button class="mc-opt mc-s" data-pick="street" type="button">
+      <kbd class="mc-kbd" aria-hidden="true">S</kbd>
+      <span class="mc-demo" aria-hidden="true"><u>Drop 001</u><b>Priyanka Yadav</b><i>Product designer at Noise</i></span>
+      <span class="mc-name">Street</span>
+      <span class="mc-d">Spray paint, tape and a lot of attitude.</span>
+    </button>
   </div>
+  <p class="mc-foot">You can switch any time from the top bar.</p>
 </div>
 
 <div class="loader" id="loader" aria-hidden="true">

@@ -121,7 +121,7 @@ function arm(){$$('[data-rv],.split,.spr')?.forEach(el=>{if(el?.id!=='megaTitle'
 /* ---------- loader ---------- */
 const loader=$('#loader');const loaderTpl=loader.outerHTML;
 function replayLoader(){const old=$('#loader');if(old)old.remove();document.body.insertAdjacentHTML('afterbegin',loaderTpl);const L=$('#loader');const g=$$('.greet span',L);let k=0;requestAnimationFrame(()=>L.classList.add('go'));const step=()=>{g.forEach((s,j)=>{s.classList.toggle('on',j===k);s.classList.toggle('off',j<k)});k++;if(k<g.length)setTimeout(step,640);else setTimeout(()=>{L.classList.add('done');setTimeout(()=>L.remove(),1200)},780)};setTimeout(step,120)}
-function startPage(){arm();setTimeout(()=>$('#megaTitle')?.classList.add('in'),120);const se=store.get('py:edition');}
+function startPage(){arm();setTimeout(()=>$('#megaTitle')?.classList.add('in'),120);const se=store.get('py:edition');if(se!=='gold'&&se!=='street'&&root.dataset.page!=='case')setTimeout(()=>window.__openChooser&&window.__openChooser(),400)}
 if(reduce||sess.get('py:seen')||root.dataset.page==='case'||(root.dataset.edition==='street'&&matchMedia('(max-width:899px)').matches)){loader.remove();startPage()}/* no intro loader in Street on phones */
 else{
   sess.set('py:seen','1');
@@ -335,7 +335,7 @@ function sprayTo(ed){
 const chooser=$('#chooser');let chooserOpen=false;
 window.__openChooser=()=>openChooser();
 window.__closeChooser=()=>{if(!chooserOpen)return;chooserOpen=false;chooser.hidden=true;if(lenis)lenis.start();store.set('py:edition',root.dataset.edition)};
-function openChooser(){chooser.hidden=false;chooserOpen=true;if(lenis)lenis.stop();setTimeout(()=>$('[data-pick="street"]',chooser)?.focus({preventScroll:true}),400)}
+function openChooser(){chooser.hidden=false;chooserOpen=true;if(lenis)lenis.stop();setTimeout(()=>chooser.focus({preventScroll:true}),500)}
 function pick(ed){if(!chooserOpen)return;chooserOpen=false;store.set('py:edition',root.dataset.edition);chooser.hidden=true;if(lenis)lenis.start();tick();if(ed!==root.dataset.edition)setTimeout(()=>sprayTo(ed),250);else store.set('py:edition',ed)}
 $$('[data-pick]',chooser)?.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.pick)));
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();const ed=(k==='g'||k==='n')?'gold':k==='s'?'street':null;if(!ed)return;if(chooserOpen)pick(ed);else sprayTo(ed)});
