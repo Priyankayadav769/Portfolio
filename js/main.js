@@ -334,13 +334,21 @@ function sprayTo(ed){
 /* first-visit chooser */
 const chooser=$('#chooser');let chooserOpen=false;
 /* the seam only moves when you move it: drag it all the way right for Normal, all the way left for Street, or tap either side */
-const mxStage=$('.mx-stage',chooser),mxHits=$$('.mx-hit',chooser);let mxX=50,mxT=null,mxRaf=0,mxT0=0,mxPicking=false,mxDrag=null,mxSuppress=false,mxIntro=[];
+const mxStage=$('.mx-stage',chooser),mxHits=$$('.mx-hit',chooser);let mxX=50,mxT=null,mxRaf=0,mxT0=0,mxPicking=false,mxDrag=null,mxSuppress=false,mxIntroOn=false,mxIntroT0=0,mxIntroWait=0;
 const MX_REST=innerWidth<=700?40:34;
 /* on arrival the seam sways right, left, right, then settles where Street has the bigger share */
-function mxStopIntro(){mxIntro.forEach(clearTimeout);mxIntro=[]}
-function mxPlayIntro(){mxStopIntro();if(reduce){mxT=MX_REST;mxRun();return}[[900,58],[1450,43],[2000,55],[2550,MX_REST]].forEach(([ms,v])=>mxIntro.push(setTimeout(()=>{mxT=v;mxRun()},ms)))}
+/* one continuous curve (smooth through every point, starting and ending at rest) instead of jumping between targets */
+const MX_KEYS=[[0,50],[900,56.5],[1850,45],[2750,51.5],[4000,MX_REST]],MX_END=MX_KEYS[MX_KEYS.length-1][0];
+function mxTan(i){const k=MX_KEYS;return(i===0||i===k.length-1)?0:(k[i+1][1]-k[i-1][1])/(k[i+1][0]-k[i-1][0])}
+function mxPath(t){const k=MX_KEYS;if(t<=0)return k[0][1];if(t>=MX_END)return MX_REST;let i=0;while(t>k[i+1][0])i++;
+  const[t0,x0]=k[i],[t1,x1]=k[i+1],dt=t1-t0,s=(t-t0)/dt,s2=s*s,s3=s2*s;
+  return(2*s3-3*s2+1)*x0+(s3-2*s2+s)*dt*mxTan(i)+(-2*s3+3*s2)*x1+(s3-s2)*dt*mxTan(i+1)}
+function mxStopIntro(){clearTimeout(mxIntroWait);if(mxIntroOn){mxIntroOn=false;mxT=mxX}}
+function mxPlayIntro(){mxStopIntro();mxIntroOn=false;if(reduce){mxT=MX_REST;mxRun();return}mxIntroWait=setTimeout(()=>{mxIntroOn=true;mxIntroT0=0;mxRun()},650)}
 function mxSet(){if(!mxStage)return;mxStage.style.setProperty('--x',mxX.toFixed(2)+'%');if(mxHits.length===2){mxHits[0].style.width=mxX+'%';mxHits[1].style.width=(100-mxX)+'%'}}
-function mxFrame(){if(!mxStage){mxRaf=0;return}const t=mxT===null?50:mxT;mxX+=(t-mxX)*(mxPicking?.16:mxIntro.length?.075:.35);if(mxIntro.length&&mxT===MX_REST&&Math.abs(t-mxX)<.3)mxIntro=[];if(Math.abs(t-mxX)<.05)mxX=t;mxSet();mxRaf=mxX!==t?requestAnimationFrame(mxFrame):0}
+function mxFrame(now){if(!mxStage){mxRaf=0;return}now=now||performance.now();
+  if(mxIntroOn){if(!mxIntroT0)mxIntroT0=now;const t=now-mxIntroT0;mxX=mxPath(t);mxSet();if(t>=MX_END){mxIntroOn=false;mxT=MX_REST;mxRaf=0}else mxRaf=requestAnimationFrame(mxFrame);return}
+  const t=mxT===null?50:mxT;mxX+=(t-mxX)*(mxPicking?.16:.35);if(Math.abs(t-mxX)<.05)mxX=t;mxSet();mxRaf=mxX!==t?requestAnimationFrame(mxFrame):0}
 function mxRun(){if(!mxRaf)mxRaf=requestAnimationFrame(mxFrame)}
 function mxCheck(){if(mxT>=85)pick('gold');else if(mxT<=15)pick('street')}
 chooser.addEventListener('pointerdown',e=>{if(mxPicking||!chooserOpen||e.button>0)return;mxStopIntro();const seam=!!e.target.closest('.mx-knob,.mx-grip');mxDrag={x0:e.clientX,id:e.pointerId,moved:seam};
@@ -351,7 +359,7 @@ chooser.addEventListener('pointermove',e=>{if(!mxDrag||e.pointerId!==mxDrag.id)r
 function mxEnd(e){if(!mxDrag||e.pointerId!==mxDrag.id)return;const moved=mxDrag.moved;mxDrag=null;chooser.classList.remove('mx-dragging');if(!moved)return;mxSuppress=true;setTimeout(()=>{mxSuppress=false},60);mxCheck()}
 chooser.addEventListener('pointerup',mxEnd);chooser.addEventListener('pointercancel',mxEnd);
 addEventListener('keydown',e=>{if(!chooserOpen||mxPicking||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;e.preventDefault();mxStopIntro();chooser.classList.add('mx-touched');
-  mxT=Math.max(0,Math.min(100,(mxT===null?50:mxT)+(e.key==='ArrowRight'?7:-7)));mxRun();mxCheck()});
+  mxT=Math.max(0,Math.min(100,mxX+(e.key==='ArrowRight'?7:-7)));mxRun();mxCheck()});
 function pick(ed){if(!chooserOpen)return;chooserOpen=false;mxStopIntro();mxPicking=true;mxT=ed==='gold'?100:0;mxRun();tick();
   setTimeout(()=>{if(ed!==root.dataset.edition){setEdition(ed,false);toTop()}else store.set('py:edition',ed);chooser.hidden=true;chooser.classList.remove('mx-touched');if(lenis)lenis.start();onScroll()},reduce?0:640)}
 window.__openChooser=()=>openChooser();
