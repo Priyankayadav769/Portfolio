@@ -16,7 +16,6 @@
 .mc-opt:hover,.mc-opt:focus-visible{flex:1.32}
 .mc-split:hover .mc-opt:not(:hover){filter:brightness(.92)}
 .mc-opt:focus-visible{outline:4px solid #f62a76;outline-offset:-4px}
-.mc-kbd{position:absolute;z-index:2;top:clamp(20px,3vw,40px);left:clamp(24px,4vw,64px);font:600 13px/1 var(--sans);padding:7px 10px;border-radius:8px;border:1.5px solid currentColor;opacity:.55}
 .mc-name{position:relative;z-index:2;display:block;line-height:.9}
 .mc-d{position:relative;z-index:2;display:block;font-size:clamp(15px,1.4vw,20px);line-height:1.4;opacity:.7}
 /* the same greeting in both halves, each in its own voice */
@@ -70,8 +69,7 @@
   .mc-demo{top:clamp(84px,13vh,104px);left:22px;right:22px;gap:4px}
   .mc-n .mc-hi{font-size:min(7.6cqw,30px)}.mc-n .mc-demo b{font-size:min(11.6cqw,46px)}
   .mc-s .mc-hi{font-size:min(7.4cqw,28px)}.mc-s .mc-demo b{font-size:min(15cqw,58px)}
-  .mc-kbd{display:none}
-  .mc-pill{top:12px;font-size:15px;padding:10px 22px}
+    .mc-pill{top:12px;font-size:15px;padding:10px 22px}
   .mc-foot{display:none}
 }
 
@@ -87,4 +85,4 @@
 .wall-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;pointer-events:none;font-family:var(--tag);font-size:clamp(40px,7vw,96px);color:rgba(255,255,255,.14);white-space:nowrap;transition:opacity .6s}
 .wall.used .wall-hint{opacity:0}
 @media (max-width:900px){.stk.hide-m{display:none!important}.wall{height:52svh}}
-.mc-s .mc-kbd{left:auto;right:clamp(24px,4vw,64px)}
+.mc-s 
