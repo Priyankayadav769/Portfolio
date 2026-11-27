@@ -13,7 +13,7 @@
 .chooser:focus{outline:none}
 .mc-split{position:absolute;inset:0;display:flex}
 .mc-opt{position:relative;flex:1;min-width:0;container-type:inline-size;border:0;margin:0;padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;text-align:left;cursor:pointer;overflow:hidden;transition:flex .8s cubic-bezier(.22,1,.36,1),filter .5s}
-.mc-opt:hover,.mc-opt:focus-visible{flex:1.32}
+.mc-opt:hover,.mc-opt:focus-visible{flex:1}
 .mc-split:hover .mc-opt:not(:hover){filter:brightness(.92)}
 .mc-opt:focus-visible{outline:4px solid #f62a76;outline-offset:-4px}
 .mc-name{position:relative;z-index:2;display:block;line-height:.9}
@@ -33,13 +33,15 @@
 .mc-s{background:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.6px) 0 0/14px 14px,#151413;color:#f1ece2}
 .mc-s .mc-name{font-family:var(--tag);font-weight:400;text-transform:uppercase;font-size:clamp(60px,9.4vw,152px);color:#e3242b;letter-spacing:.005em;text-shadow:.04em .05em 0 rgba(0,0,0,.75),0 0 .14em rgba(227,36,43,.35)}
 .mc-s .mc-d{font-family:var(--sten);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(14px,1.3vw,19px);opacity:.78}
-.mc-s .mc-hi{font-family:var(--sten);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:min(7cqw,48px);color:#f4dc1f;transform:rotate(-2deg);transform-origin:0 100%}
-.mc-s .mc-demo b{position:relative;font-family:var(--tag);font-weight:400;text-transform:uppercase;font-size:min(15cqw,118px);color:#f1ece2;text-shadow:.04em .05em 0 rgba(0,0,0,.75);transform:rotate(-2deg);transform-origin:0 100%}
+.mc-s .mc-hi{font-family:var(--sten);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:min(5.8cqw,44px);color:#f4dc1f;transform:rotate(-2deg);transform-origin:0 100%}
+.mc-s .mc-demo b{position:relative;font-family:var(--tag);font-weight:400;text-transform:uppercase;font-size:min(11.4cqw,90px);color:#f1ece2;text-shadow:.04em .05em 0 rgba(0,0,0,.75);transform:rotate(-2deg);transform-origin:0 100%}
 .mc-s .mc-demo b em{font-style:normal;position:relative;color:#e3242b;text-shadow:0 0 .12em rgba(227,36,43,.4),.04em .05em 0 rgba(0,0,0,.7)}
 .mc-s .mc-demo b em::after{content:"";position:absolute;left:46%;top:92%;width:.09em;height:.5em;border-radius:99px;background:#e3242b;transform-origin:50% 0;transform:scaleY(0)}
 .mc-splat{position:absolute;z-index:1;right:-14cqw;bottom:-12cqw;width:62cqw;height:62cqw;border-radius:50%;background:radial-gradient(circle,rgba(227,36,43,.4),transparent 66%);pointer-events:none;animation:mcFloat 8s ease-in-out infinite}
 /* the question and the footnote sit over the seam */
-.mc-pill{position:absolute;z-index:4;left:50%;top:clamp(18px,3.6vh,42px);transform:translateX(-50%);margin:0;padding:clamp(12px,1.6vh,18px) clamp(24px,2.6vw,40px);border-radius:999px;background:#fb4179;color:#fff;border:3px solid #fff;font:800 clamp(16px,1.7vw,24px)/1.1 Arial,"Helvetica Neue",Helvetica,sans-serif;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 14px 36px -12px rgba(0,0,0,.55),0 0 0 6px rgba(251,65,121,.25);animation:mcPulse 2.6s ease-in-out infinite}
+.mc-pill{position:absolute;z-index:4;left:50%;top:clamp(22px,4.2vh,48px);transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:clamp(14px,1.6vw,26px);color:#fff;mix-blend-mode:difference;font:800 clamp(22px,2.5vw,38px)/1 Arial,"Helvetica Neue",Helvetica,sans-serif;letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
+.mc-pill i{font-style:normal;font-weight:400;font-size:.9em;animation:mcNudgeL 1.6s ease-in-out infinite}
+.mc-pill i:last-child{animation-name:mcNudgeR}
 .mc-foot{position:absolute;z-index:3;left:50%;bottom:clamp(14px,2.6vh,28px);transform:translateX(-50%);margin:0;padding:8px 16px;border-radius:999px;background:rgba(12,12,12,.78);color:rgba(255,255,255,.82);font:500 13px/1.2 "Noto Sans",system-ui,sans-serif;white-space:nowrap;backdrop-filter:blur(6px)}
 /* motion: halves slide in, the Normal name bounces in letter by letter, the Street name sprays on and drips */
 .chooser:not([hidden]) .mc-n{animation:mcInL .9s cubic-bezier(.22,1,.36,1) both}
@@ -58,8 +60,10 @@
 @keyframes mcDrip{0%{transform:scaleY(0)}70%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:.9}}
 @keyframes mcShake{0%,100%{transform:rotate(-2deg)}30%{transform:rotate(-3.4deg) translateX(3px)}65%{transform:rotate(-.8deg) translateX(-3px)}}
 @keyframes mcFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-4%,5%)}}
+@keyframes mcNudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+@keyframes mcNudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
 @keyframes mcPulse{0%,100%{box-shadow:0 14px 36px -12px rgba(0,0,0,.55),0 0 0 6px rgba(251,65,121,.25)}50%{box-shadow:0 14px 36px -12px rgba(0,0,0,.55),0 0 0 14px rgba(251,65,121,.1)}}
-@media (prefers-reduced-motion:reduce){.chooser:not([hidden]) .mc-opt,.chooser:not([hidden]) .mc-demo b,.chooser:not([hidden]) .mc-demo b span,.mc-blob,.mc-splat,.mc-pill{animation:none!important}.mc-opt,.mc-demo{transition:none}}
+@media (prefers-reduced-motion:reduce){.chooser:not([hidden]) .mc-opt,.chooser:not([hidden]) .mc-demo b,.chooser:not([hidden]) .mc-demo b span,.mc-blob,.mc-splat,.mc-pill i{animation:none!important}.mc-opt,.mc-demo{transition:none}}
 @media (max-width:900px){
   .mc-split{flex-direction:column}
   .mc-opt{padding:22px 22px 24px;justify-content:flex-end}
@@ -68,8 +72,9 @@
   .mc-s .mc-name{font-size:clamp(46px,16vw,78px)}
   .mc-demo{top:clamp(84px,13vh,104px);left:22px;right:22px;gap:4px}
   .mc-n .mc-hi{font-size:min(7.6cqw,30px)}.mc-n .mc-demo b{font-size:min(11.6cqw,46px)}
-  .mc-s .mc-hi{font-size:min(7.4cqw,28px)}.mc-s .mc-demo b{font-size:min(15cqw,58px)}
-    .mc-pill{top:12px;font-size:15px;padding:10px 22px}
+  .mc-s .mc-hi{font-size:min(6.2cqw,24px)}.mc-s .mc-demo b{font-size:min(11.6cqw,46px)}
+    .mc-pill{top:20px;font-size:22px}
+  .mc-pill i:first-child{display:none}.mc-pill i:last-child{display:none}
   .mc-foot{display:none}
 }
 
