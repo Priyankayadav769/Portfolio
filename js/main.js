@@ -121,7 +121,7 @@ function arm(){$$('[data-rv],.split,.spr')?.forEach(el=>{if(el?.id!=='megaTitle'
 /* ---------- loader ---------- */
 const loader=$('#loader');const loaderTpl=loader.outerHTML;
 function replayLoader(){const old=$('#loader');if(old)old.remove();document.body.insertAdjacentHTML('afterbegin',loaderTpl);const L=$('#loader');const g=$$('.greet span',L);let k=0;requestAnimationFrame(()=>L.classList.add('go'));const step=()=>{g.forEach((s,j)=>{s.classList.toggle('on',j===k);s.classList.toggle('off',j<k)});k++;if(k<g.length)setTimeout(step,640);else setTimeout(()=>{L.classList.add('done');setTimeout(()=>L.remove(),1200)},780)};setTimeout(step,120)}
-function startPage(){arm();setTimeout(()=>$('#megaTitle')?.classList.add('in'),120);const se=store.get('py:edition');if(se!=='gold'&&se!=='street'&&root.dataset.page!=='case')setTimeout(()=>window.__openChooser&&window.__openChooser(),400)}
+function startPage(){arm();setTimeout(()=>$('#megaTitle')?.classList.add('in'),120);if(root.dataset.page!=='case')setTimeout(()=>window.__openChooser&&window.__openChooser(),400)}
 if(reduce||sess.get('py:seen')||root.dataset.page==='case'||(root.dataset.edition==='street'&&matchMedia('(max-width:899px)').matches)){loader.remove();startPage()}/* no intro loader in Street on phones */
 else{
   sess.set('py:seen','1');
