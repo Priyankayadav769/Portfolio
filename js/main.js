@@ -335,19 +335,21 @@ function sprayTo(ed){
 const chooser=$('#chooser');let chooserOpen=false;
 /* the seam only moves when you move it: drag it all the way right for Normal, all the way left for Street, or tap either side */
 const mxStage=$('.mx-stage',chooser),mxHits=$$('.mx-hit',chooser);let mxX=50,mxT=null,mxRaf=0,mxT0=0,mxPicking=false,mxDrag=null,mxSuppress=false,mxIntroOn=false,mxIntroT0=0,mxIntroWait=0;
-const MX_REST=innerWidth<=700?40:34;
-/* on arrival the seam sways right, left, right, then settles where Street has the bigger share */
-/* one continuous curve (smooth through every point, starting and ending at rest) instead of jumping between targets */
-const MX_KEYS=[[0,50],[900,56.5],[1850,45],[2750,51.5],[4000,MX_REST]],MX_END=MX_KEYS[MX_KEYS.length-1][0];
-function mxTan(i){const k=MX_KEYS;return(i===0||i===k.length-1)?0:(k[i+1][1]-k[i-1][1])/(k[i+1][0]-k[i-1][0])}
-function mxPath(t){const k=MX_KEYS;if(t<=0)return k[0][1];if(t>=MX_END)return MX_REST;let i=0;while(t>k[i+1][0])i++;
-  const[t0,x0]=k[i],[t1,x1]=k[i+1],dt=t1-t0,s=(t-t0)/dt,s2=s*s,s3=s2*s;
-  return(2*s3-3*s2+1)*x0+(s3-2*s2+s)*dt*mxTan(i)+(-2*s3+3*s2)*x1+(s3-s2)*dt*mxTan(i+1)}
+/* on arrival the seam glides from the y in Priyanka to the d in Yadav, waits a beat, glides back to the y and rests there.
+   Both spots are measured from the real letters, so it lands on them at any screen size */
+let mxRest=innerWidth<=700?40:34,mxD=62,MX_KEYS=[[0,34]],MX_END=0;
+function mxLetter(word,i){const el=$$('.mx-n .mx-name span',chooser)[word],tn=el&&el.firstChild;if(!tn||tn.length<=i)return null;
+  const r=document.createRange();r.setStart(tn,i);r.setEnd(tn,i+1);const bx=r.getBoundingClientRect();if(!bx.width)return null;return (bx.left+bx.width/2)/innerWidth*100}
+function mxMeasure(){const y=mxLetter(0,3),d=mxLetter(1,2);if(y!==null)mxRest=y;if(d!==null)mxD=d;
+  MX_KEYS=[[0,mxRest],[1500,mxD],[1950,mxD],[3450,mxRest]];MX_END=MX_KEYS[MX_KEYS.length-1][0]}
+/* each leg eases in and out on its own, so it starts gently, slows into the d, and settles softly back on the y */
+function mxPath(t){const k=MX_KEYS;if(t<=0)return k[0][1];if(t>=MX_END)return mxRest;let i=0;while(t>k[i+1][0])i++;
+  const[t0,x0]=k[i],[t1,x1]=k[i+1],s=(t-t0)/(t1-t0),e=-(Math.cos(Math.PI*s)-1)/2;return x0+(x1-x0)*e}
 function mxStopIntro(){clearTimeout(mxIntroWait);if(mxIntroOn){mxIntroOn=false;mxT=mxX}}
-function mxPlayIntro(){mxStopIntro();mxIntroOn=false;if(reduce){mxT=MX_REST;mxRun();return}mxIntroWait=setTimeout(()=>{mxIntroOn=true;mxIntroT0=0;mxRun()},650)}
+function mxPlayIntro(){mxStopIntro();mxIntroOn=false;if(reduce){mxT=mxRest;mxRun();return}mxIntroWait=setTimeout(()=>{mxIntroOn=true;mxIntroT0=0;mxRun()},650)}
 function mxSet(){if(!mxStage)return;mxStage.style.setProperty('--x',mxX.toFixed(2)+'%');if(mxHits.length===2){mxHits[0].style.width=mxX+'%';mxHits[1].style.width=(100-mxX)+'%'}}
 function mxFrame(now){if(!mxStage){mxRaf=0;return}now=now||performance.now();
-  if(mxIntroOn){if(!mxIntroT0)mxIntroT0=now;const t=now-mxIntroT0;mxX=mxPath(t);mxSet();if(t>=MX_END){mxIntroOn=false;mxT=MX_REST;mxRaf=0}else mxRaf=requestAnimationFrame(mxFrame);return}
+  if(mxIntroOn){if(!mxIntroT0)mxIntroT0=now;const t=now-mxIntroT0;mxX=mxPath(t);mxSet();if(t>=MX_END){mxIntroOn=false;mxT=mxRest;mxRaf=0}else mxRaf=requestAnimationFrame(mxFrame);return}
   const t=mxT===null?50:mxT;mxX+=(t-mxX)*(mxPicking?.16:.35);if(Math.abs(t-mxX)<.05)mxX=t;mxSet();mxRaf=mxX!==t?requestAnimationFrame(mxFrame):0}
 function mxRun(){if(!mxRaf)mxRaf=requestAnimationFrame(mxFrame)}
 function mxCheck(){if(mxT>=85)pick('gold');else if(mxT<=15)pick('street')}
@@ -364,7 +366,7 @@ function pick(ed){if(!chooserOpen)return;chooserOpen=false;mxStopIntro();mxPicki
   setTimeout(()=>{if(ed!==root.dataset.edition){setEdition(ed,false);toTop()}else store.set('py:edition',ed);chooser.hidden=true;chooser.classList.remove('mx-touched');if(lenis)lenis.start();onScroll()},reduce?0:640)}
 window.__openChooser=()=>openChooser();
 window.__closeChooser=()=>{if(!chooserOpen)return;chooserOpen=false;chooser.hidden=true;if(lenis)lenis.start();store.set('py:edition',root.dataset.edition)};
-function openChooser(){mxX=50;mxT=null;mxPicking=false;mxSet();mxPlayIntro();chooser.hidden=false;chooserOpen=true;mxRun();if(lenis)lenis.stop();setTimeout(()=>chooser.focus({preventScroll:true}),500)}
+function openChooser(){mxPicking=false;mxMeasure();mxX=mxRest;mxT=mxRest;mxSet();mxPlayIntro();chooser.hidden=false;chooserOpen=true;mxRun();if(lenis)lenis.stop();setTimeout(()=>chooser.focus({preventScroll:true}),500)}
 
 $$('[data-pick]',chooser)?.forEach(b=>b.addEventListener('click',()=>{if(!mxSuppress)pick(b.dataset.pick)}));
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();const ed=(k==='g'||k==='n')?'gold':k==='s'?'street':null;if(!ed)return;if(chooserOpen)pick(ed);else sprayTo(ed)});
