@@ -30,9 +30,6 @@
 .mc-n .mc-hi{font-weight:700;font-size:min(7.2cqw,52px);letter-spacing:-.03em}
 .mc-n .mc-demo b{font-weight:700;font-size:min(11.4cqw,92px);letter-spacing:-.045em;color:#f62a76}
 .mc-n .mc-demo b span{display:inline-block}
-.mc-blob{position:absolute;z-index:1;border-radius:50%;pointer-events:none;filter:blur(8px)}
-.mc-blob.b1{width:68cqw;height:68cqw;right:-24cqw;top:6%;background:radial-gradient(circle,rgba(251,65,121,.32),transparent 66%);animation:mcFloat 9s ease-in-out infinite}
-.mc-blob.b2{width:52cqw;height:52cqw;left:-18cqw;bottom:-14cqw;background:radial-gradient(circle,rgba(255,176,120,.34),transparent 66%);animation:mcFloat 11s ease-in-out -4s infinite}
 /* Street */
 .mc-s{background:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.6px) 0 0/14px 14px,#151413;color:#f1ece2}
 .mc-s .mc-name{font-family:var(--tag);font-weight:400;text-transform:uppercase;font-size:clamp(60px,9.4vw,152px);color:#e3242b;letter-spacing:.005em;text-shadow:.04em .05em 0 rgba(0,0,0,.75),0 0 .14em rgba(227,36,43,.35)}
@@ -41,7 +38,6 @@
 .mc-s .mc-demo b{position:relative;font-family:var(--tag);font-weight:400;text-transform:uppercase;font-size:min(15cqw,118px);color:#f1ece2;text-shadow:.04em .05em 0 rgba(0,0,0,.75);transform:rotate(-2deg);transform-origin:0 100%}
 .mc-s .mc-demo b em{font-style:normal;position:relative;color:#e3242b;text-shadow:0 0 .12em rgba(227,36,43,.4),.04em .05em 0 rgba(0,0,0,.7)}
 .mc-s .mc-demo b em::after{content:"";position:absolute;left:46%;top:92%;width:.09em;height:.5em;border-radius:99px;background:#e3242b;transform-origin:50% 0;transform:scaleY(0)}
-.mc-tape{position:absolute;z-index:1;left:-3%;top:9%;width:min(30cqw,200px);height:30px;background:#d8cfb6;opacity:.9;transform:rotate(-9deg);box-shadow:0 2px 6px rgba(0,0,0,.4);clip-path:polygon(0 8%,3% 0,100% 6%,97% 100%,2% 94%)}
 .mc-splat{position:absolute;z-index:1;right:-14cqw;bottom:-12cqw;width:62cqw;height:62cqw;border-radius:50%;background:radial-gradient(circle,rgba(227,36,43,.4),transparent 66%);pointer-events:none;animation:mcFloat 8s ease-in-out infinite}
 /* the question and the footnote sit over the seam */
 .mc-pill{position:absolute;z-index:4;left:50%;top:clamp(18px,3.6vh,42px);transform:translateX(-50%);margin:0;padding:clamp(12px,1.6vh,18px) clamp(24px,2.6vw,40px);border-radius:999px;background:#fb4179;color:#fff;border:3px solid #fff;font:800 clamp(16px,1.7vw,24px)/1.1 Arial,"Helvetica Neue",Helvetica,sans-serif;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 14px 36px -12px rgba(0,0,0,.55),0 0 0 6px rgba(251,65,121,.25);animation:mcPulse 2.6s ease-in-out infinite}
