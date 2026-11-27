@@ -333,22 +333,28 @@ function sprayTo(ed){
 ['#edBtn','#edBtn2'].forEach(s=>$(s).addEventListener('click',()=>{closeMenu&&closeMenu();sprayTo(root.dataset.edition==='gold'?'street':'gold')}));
 /* first-visit chooser */
 const chooser=$('#chooser');let chooserOpen=false;
-/* the seam drifts on its own, leans towards the side you hover, and sweeps across the screen when you pick */
-const mxStage=$('.mx-stage',chooser);let mxX=50,mxT=null,mxRaf=0,mxT0=0,mxPicking=false;
-function mxFrame(now){if(!mxStage){mxRaf=0;return}if(!mxT0)mxT0=now;const t=mxT!==null?mxT:(reduce?50:50+8*Math.sin((now-mxT0)/1300));
-  mxX+=(t-mxX)*(mxPicking?.16:.08);mxStage.style.setProperty('--x',mxX.toFixed(2)+'%');
-  mxRaf=(chooserOpen||Math.abs(t-mxX)>.15)?requestAnimationFrame(mxFrame):0}
+/* the seam only moves when you move it: drag it all the way right for Normal, all the way left for Street, or tap either side */
+const mxStage=$('.mx-stage',chooser),mxHits=$$('.mx-hit',chooser);let mxX=50,mxT=null,mxRaf=0,mxT0=0,mxPicking=false,mxDrag=null,mxSuppress=false;
+function mxSet(){if(!mxStage)return;mxStage.style.setProperty('--x',mxX.toFixed(2)+'%');if(mxHits.length===2){mxHits[0].style.width=mxX+'%';mxHits[1].style.width=(100-mxX)+'%'}}
+function mxFrame(){if(!mxStage){mxRaf=0;return}const t=mxT===null?50:mxT;mxX+=(t-mxX)*(mxPicking?.16:.35);if(Math.abs(t-mxX)<.05)mxX=t;mxSet();mxRaf=mxX!==t?requestAnimationFrame(mxFrame):0}
 function mxRun(){if(!mxRaf)mxRaf=requestAnimationFrame(mxFrame)}
-$$('.mx-hit',chooser).forEach(b=>{const lean=()=>{if(!mxPicking){mxT=b.dataset.pick==='gold'?66:34;mxRun()}},back=()=>{if(!mxPicking){mxT=null;mxRun()}};
-  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')lean()});b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')back()});
-  b.addEventListener('focus',lean);b.addEventListener('blur',back)});
+function mxCheck(){if(mxT>=85)pick('gold');else if(mxT<=15)pick('street')}
+chooser.addEventListener('pointerdown',e=>{if(mxPicking||!chooserOpen||e.button>0)return;const seam=!!e.target.closest('.mx-knob,.mx-grip');mxDrag={x0:e.clientX,id:e.pointerId,moved:seam};
+  if(seam){chooser.setPointerCapture(e.pointerId);chooser.classList.add('mx-dragging','mx-touched')}});
+chooser.addEventListener('pointermove',e=>{if(!mxDrag||e.pointerId!==mxDrag.id)return;
+  if(!mxDrag.moved&&Math.abs(e.clientX-mxDrag.x0)>8){mxDrag.moved=true;chooser.setPointerCapture(e.pointerId);chooser.classList.add('mx-dragging','mx-touched')}
+  if(mxDrag.moved){mxT=Math.max(0,Math.min(100,e.clientX/innerWidth*100));mxRun()}});
+function mxEnd(e){if(!mxDrag||e.pointerId!==mxDrag.id)return;const moved=mxDrag.moved;mxDrag=null;chooser.classList.remove('mx-dragging');if(!moved)return;mxSuppress=true;setTimeout(()=>{mxSuppress=false},60);mxCheck()}
+chooser.addEventListener('pointerup',mxEnd);chooser.addEventListener('pointercancel',mxEnd);
+addEventListener('keydown',e=>{if(!chooserOpen||mxPicking||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;e.preventDefault();chooser.classList.add('mx-touched');
+  mxT=Math.max(0,Math.min(100,(mxT===null?50:mxT)+(e.key==='ArrowRight'?7:-7)));mxRun();mxCheck()});
 function pick(ed){if(!chooserOpen)return;chooserOpen=false;mxPicking=true;mxT=ed==='gold'?100:0;mxRun();tick();
-  setTimeout(()=>{if(ed!==root.dataset.edition){setEdition(ed,false);toTop()}else store.set('py:edition',ed);chooser.hidden=true;if(lenis)lenis.start();onScroll()},reduce?0:640)}
+  setTimeout(()=>{if(ed!==root.dataset.edition){setEdition(ed,false);toTop()}else store.set('py:edition',ed);chooser.hidden=true;chooser.classList.remove('mx-touched');if(lenis)lenis.start();onScroll()},reduce?0:640)}
 window.__openChooser=()=>openChooser();
 window.__closeChooser=()=>{if(!chooserOpen)return;chooserOpen=false;chooser.hidden=true;if(lenis)lenis.start();store.set('py:edition',root.dataset.edition)};
-function openChooser(){mxX=50;mxT=null;mxT0=0;mxPicking=false;if(mxStage)mxStage.style.setProperty('--x','50%');chooser.hidden=false;chooserOpen=true;mxRun();if(lenis)lenis.stop();setTimeout(()=>chooser.focus({preventScroll:true}),500)}
+function openChooser(){mxX=50;mxT=null;mxPicking=false;mxSet();chooser.hidden=false;chooserOpen=true;mxRun();if(lenis)lenis.stop();setTimeout(()=>chooser.focus({preventScroll:true}),500)}
 
-$$('[data-pick]',chooser)?.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.pick)));
+$$('[data-pick]',chooser)?.forEach(b=>b.addEventListener('click',()=>{if(!mxSuppress)pick(b.dataset.pick)}));
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();const ed=(k==='g'||k==='n')?'gold':k==='s'?'street':null;if(!ed)return;if(chooserOpen)pick(ed);else sprayTo(ed)});
 
 onScroll();
